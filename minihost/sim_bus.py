@@ -24,7 +24,7 @@ import mujoco
 
 from .base import LIFT_ID, TICKS_PER_REV, WHEEL_IDS
 
-XML = os.path.join(os.path.dirname(__file__), "..", "vendor", "exahuman_twin", "mujoco", "alohamini_twin.xml")
+XML = os.path.join(os.path.dirname(__file__), "..", "twin", "mujoco", "alohamini_twin.xml")
 JOINTS = ["shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll", "gripper"]
 TICKS_PER_RAD = TICKS_PER_REV / (2 * math.pi)
 
