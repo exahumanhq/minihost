@@ -12,21 +12,14 @@ LiftAxis velocity loop (kp 300 ticks/s per mm, cap 1300 ticks/s, 1 mm on-target 
 """
 
 import argparse
-import importlib.util
 import json
 import math
 import time
-from pathlib import Path
 from uuid import uuid4
 
 import zmq
 
-REPO = Path(__file__).resolve().parents[2]
-_spec = importlib.util.spec_from_file_location(
-    "command_owner", REPO / "src" / "lerobot" / "robots" / "alohamini" / "command_owner.py")
-_mod = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(_mod)
-CommandOwner = _mod.CommandOwner
+from command_owner import CommandOwner  # the Host's own file, copied next to this one
 
 ARM_JOINTS = ("shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll", "gripper")
 ARM_KEYS = [f"arm_{side}_{j}.pos" for side in ("left", "right") for j in ARM_JOINTS]
