@@ -1,0 +1,27 @@
+name: PR Test Check
+
+# Runs the tests only when a Pull Request targets the main branch
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  tests:
+    name: Run Tests Without Hardware
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set Up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Tools
+        run: pip install -r requirements.txt
+
+      - name: Run Tests
+        run: python -m pytest -q tests
