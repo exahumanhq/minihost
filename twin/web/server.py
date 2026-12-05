@@ -5,8 +5,8 @@ Serves the browser UI and relays base + lift commands to either the MuJoCo twin 
 real robot's Host (src/lerobot/robots/alohamini/alohamini_host.py). Arms stay on leader
 teleop; the bridge never sends arm targets.
 
-    python hybrid_twin/web/server.py                          # sim: MuJoCo twin
-    python hybrid_twin/web/server.py --robot-ip 192.168.1.50  # real robot Host on 5555/5556
+    python twin/web/server.py                          # sim: MuJoCo twin
+    python twin/web/server.py --robot-ip 192.168.1.50  # real robot Host on 5555/5556
 
 Then open http://localhost:8080.
 

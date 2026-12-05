@@ -3,9 +3,9 @@
 without hardware. Speaks the same ZMQ protocol: PULL commands on 5555, ROUTER observations on
 5556, and uses the real CommandOwner for single-writer control.
 
-    python hybrid_twin/web/mock_host.py
-    python hybrid_twin/web/server.py --robot-ip 127.0.0.1
-    python hybrid_twin/web/test_bridge.py
+    python twin/web/mock_host.py
+    python twin/web/server.py --robot-ip 127.0.0.1
+    python twin/web/test_bridge.py
 
 Physics is idealised: the base follows commanded velocities instantly; the lift runs the real
 LiftAxis velocity loop (kp 300 ticks/s per mm, cap 1300 ticks/s, 1 mm on-target band).

@@ -1,8 +1,8 @@
 #!/usr/bin/env python
 """End-to-end check of a running bridge, driving it over the same WebSocket the browser uses.
 
-    python hybrid_twin/web/server.py &            # or with --robot-ip pointing at mock_host.py
-    python hybrid_twin/web/test_bridge.py [--url http://127.0.0.1:8080] [--tolerance 0.05]
+    python twin/web/server.py &            # or with --robot-ip pointing at mock_host.py
+    python twin/web/test_bridge.py [--url http://127.0.0.1:8080] [--tolerance 0.05]
 
 Do NOT run against the real robot unless it is on blocks or has clear floor space: it drives
 0.4 m forward, turns 60 deg and lifts to 300 mm (~11 s at the real ~27 mm/s).

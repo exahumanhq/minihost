@@ -8,7 +8,7 @@ position limits), so the reader recovers the same normalisation as FeetechMotors
 the calibration JSON: raw Present_Position is already homing-corrected, with the calibrated
 middle pose near 2048 ticks.
 
-    python hybrid_twin/tools/feetech_reader.py COM10 COM11      # probe + live print
+    python twin/tools/feetech_reader.py COM10 COM11      # probe + live print
 """
 
 import sys

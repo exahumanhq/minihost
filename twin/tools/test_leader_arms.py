@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Offline tests for the leader-arm reader: a fake STS servo bus answers real protocol packets.
 
-    python hybrid_twin/tools/test_leader_arms.py
+    python twin/tools/test_leader_arms.py
 """
 
 import math

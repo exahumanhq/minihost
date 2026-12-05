@@ -14,11 +14,11 @@ server.py (aiohttp bridge, 50 Hz loop, all safety limits live here)
 ## Run
 
 ```bash
-pip install -r hybrid_twin/web/requirements.txt
+pip install -r requirements.txt
 
-python hybrid_twin/web/server.py                            # MuJoCo twin
-python hybrid_twin/web/server.py --robot-ip <pi-ip>         # real robot
-python hybrid_twin/web/server.py --robot-ip <pi-ip> --host 0.0.0.0   # reachable from other lab PCs
+python twin/web/server.py                            # MuJoCo twin
+python twin/web/server.py --robot-ip <pi-ip>         # real robot
+python twin/web/server.py --robot-ip <pi-ip> --host 0.0.0.0   # reachable from other lab PCs
 ```
 
 Open http://localhost:8080. The page loads three.js from jsDelivr, so the browser needs
@@ -27,9 +27,9 @@ internet access.
 ### Mirror your leader arms on the twin (sim mode)
 
 ```bash
-python hybrid_twin/tools/feetech_reader.py COM10 COM11      # probe: should list motors 1-6 per arm
-python hybrid_twin/web/server.py --leader-left COM10 --leader-right COM11
-python hybrid_twin/web/server.py --leader-left mock --leader-right mock   # no hardware: synthetic motion
+python twin/tools/feetech_reader.py COM10 COM11      # probe: should list motors 1-6 per arm
+python twin/web/server.py --leader-left COM10 --leader-right COM11
+python twin/web/server.py --leader-left mock --leader-right mock   # no hardware: synthetic motion
 ```
 
 The twin's arms follow the leader arms plugged into this laptop. Leader positions are read
@@ -88,12 +88,12 @@ together with the Pi side, either:
 ## Test without hardware
 
 ```bash
-python hybrid_twin/web/mock_host.py                               # fake Host, real CommandOwner
-python hybrid_twin/web/server.py --robot-ip 127.0.0.1 --port 8081
-python hybrid_twin/web/test_bridge.py --url http://127.0.0.1:8081
+python twin/web/mock_host.py                               # fake Host, real CommandOwner
+python twin/web/server.py --robot-ip 127.0.0.1 --port 8081
+python twin/web/test_bridge.py --url http://127.0.0.1:8081
 ```
 
-`python hybrid_twin/tools/test_leader_arms.py` tests the leader reader against a fake servo bus
+`python twin/tools/test_leader_arms.py` tests the leader reader against a fake servo bus
 (real protocol packets, and it asserts the reader never writes).
 
 `test_bridge.py` also runs against the sim backend (default URL). It checks:

@@ -1,19 +1,19 @@
-# hybrid_twin — AlohaMini digital twin
+# AlohaMini digital twin
 
-A MuJoCo + URDF digital twin of the AlohaMini, assembled from two repos:
+A MuJoCo + URDF digital twin of the AlohaMini, assembled from two upstream repos:
 
 | Part | Source | Status |
 |---|---|---|
 | SO-101 arm (URDF, MJCF, 26 STL meshes, STS3215 motor params) | `TheRobotStudio/SO-ARM100` → `Simulation/SO101` | **Real CAD geometry** |
 | SO-100 arm (URDF + meshes) | `SO-ARM100` → `Simulation/SO100` | Real, kept for reference |
-| Base kinematics (wheel radius, base radius, wheel angles), lift travel, action keys | this repo, `src/lerobot/robots/alohamini/` | Real values from the driver |
+| Base kinematics (wheel radius, base radius, wheel angles), lift travel, action keys | [lerobot_alohamini](https://github.com/liyiteng/lerobot_alohamini), `src/lerobot/robots/alohamini/` | Real values from the driver |
 | Chassis, column, lift carriage, arm mount offsets | `tools/build_twin.py` `GEOM` | **Placeholders (`MEASURE`)** |
-| Camera mount poses (alohamini2pro) | `alohamini_sim/video2sim/.../cameras_am2pro.yaml` | Copied as `cameras_am2pro.yaml` |
+| Camera mount poses (alohamini2pro) | lerobot_alohamini, `alohamini_sim/video2sim/.../cameras_am2pro.yaml` | Copied as `cameras_am2pro.yaml` |
 
-Why placeholders: the AlohaMini base meshes, URDFs and USDs in `alohamini_sim/` are
+Why placeholders: the AlohaMini base meshes, URDFs and USDs in lerobot_alohamini's `alohamini_sim/` are
 **Git LFS pointer stubs** (41 STL + 5 USD, ~130 bytes each), and `*.urdf` / `*.xml` are
 in `.gitignore`. Neither repo contains the real base geometry. Get it with
-`git lfs pull` from the original clone or from the upstream AlohaMini repo, or measure the
+`git lfs pull` in a clone of the upstream AlohaMini repo, or measure the
 lab robot and edit `GEOM`.
 
 The SO-101 arm has the same six joints as the `alohamini1` arm profile
@@ -23,7 +23,7 @@ doesn't have; the twin ignores that joint for now.
 ## Layout
 
 ```
-hybrid_twin/
+twin/
 ├── arms/so101/            SO-101 URDF + MJCF (+ scene.xml with pickup block) + assets/*.stl
 ├── arms/so100/            SO-100 URDF + meshes
 ├── arms/LICENSE-SO-ARM100 Apache-2.0 licence of the copied arm files
@@ -44,10 +44,10 @@ hybrid_twin/
 Needs only `mujoco` (3.5.0 verified) and `numpy`:
 
 ```bash
-python hybrid_twin/tools/build_twin.py [--robot-model alohamini1|alohamini2|alohamini2pro]
-python hybrid_twin/tools/check_twin.py            # headless checks
-python hybrid_twin/tools/check_twin.py --viewer   # opens MuJoCo viewer with a scripted tour
-python -m mujoco.viewer --mjcf=hybrid_twin/arms/so101/scene.xml   # original single-arm sim
+python twin/tools/build_twin.py [--robot-model alohamini1|alohamini2|alohamini2pro]
+python twin/tools/check_twin.py            # headless checks
+python twin/tools/check_twin.py --viewer   # opens MuJoCo viewer with a scripted tour
+python -m mujoco.viewer --mjcf=twin/arms/so101/scene.xml   # original single-arm sim
 ```
 
 `check_twin.py` checks that:
@@ -60,10 +60,10 @@ python -m mujoco.viewer --mjcf=hybrid_twin/arms/so101/scene.xml   # original sin
 ## Web control
 
 ```bash
-pip install -r hybrid_twin/web/requirements.txt
-python hybrid_twin/web/server.py                     # drive the MuJoCo twin at http://localhost:8080
-python hybrid_twin/web/server.py --robot-ip <pi-ip>  # drive the real robot
-python hybrid_twin/web/server.py --leader-left COM10 --leader-right COM11  # twin arms follow your leaders
+pip install -r requirements.txt
+python twin/web/server.py                     # drive the MuJoCo twin at http://localhost:8080
+python twin/web/server.py --robot-ip <pi-ip>  # drive the real robot
+python twin/web/server.py --leader-left COM10 --leader-right COM11  # twin arms follow your leaders
 ```
 
 See [web/README.md](web/README.md) for controls, safety behaviour and the teleop ownership

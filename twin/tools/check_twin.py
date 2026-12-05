@@ -1,8 +1,8 @@
 #!/usr/bin/env python
 """Smoke-test the generated twin: load it, drive it with real AlohaMini action keys, assert motion.
 
-    python hybrid_twin/tools/check_twin.py            # headless checks
-    python hybrid_twin/tools/check_twin.py --viewer   # also open the MuJoCo viewer (WASD-style demo)
+    python twin/tools/check_twin.py            # headless checks
+    python twin/tools/check_twin.py --viewer   # also open the MuJoCo viewer (WASD-style demo)
 """
 
 import argparse
