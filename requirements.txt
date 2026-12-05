@@ -1,4 +1,9 @@
-feetech-servo-sdk
-numpy
-mujoco      # only for --sim
-pygame      # operator side only
+# Everything a laptop needs to run the twin, the browser UI, the operator
+# window and the tests. The Raspberry Pi only needs the first line.
+feetech-servo-sdk   # servo bus (brings pyserial with it)
+numpy               # twin maths
+mujoco>=3.2         # the twin: host --sim, viewer, browser UI
+aiohttp>=3.9        # browser UI server
+pyzmq>=25           # browser UI <-> the LeRobot Host on the robot
+pygame              # operator window
+pytest              # tests

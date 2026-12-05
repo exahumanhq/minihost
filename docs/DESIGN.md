@@ -1,6 +1,6 @@
-# minihost
+# Host design
 
-A small teleop host for the AlohaMini (two SO-101 follower arms, omni base, lift, cameras) meant to run on a Raspberry Pi 4 without pinning it. The operator side holds two SO-101 leader arms and a keyboard on a laptop. This README is the design doc: what the system has to do, why each piece is there, what to avoid, and where each piece ends up in the code once written. References are at the bottom.
+A small teleop host for the AlohaMini (two SO-101 follower arms, omni base, lift, cameras) meant to run on a Raspberry Pi 4 without pinning it. The operator side holds two SO-101 leader arms and a keyboard on a laptop. This file is the design doc for `minihost/` and `operator/`: what the system has to do, why each piece is there, what to avoid, and where each piece ends up in the code once written. References are at the bottom.
 
 Status: everything written for a first hardware session. Host, camera server and operator UI exist; the host and operator have run end to end against the MuJoCo twin (`--sim` / `--fake-leader`) at 50 Hz with 20 ms round trip over loopback. Nothing has run on hardware yet.
 
@@ -98,7 +98,7 @@ The robot has 12 arm joints (6 per arm), 3 base velocities (x, y, rotation) and 
 
 ## Where to find it
 
-Fills in as files are written. Tests: `python -m pytest -q tests` (15 tests, no hardware needed; they run on Windows too, where the one pty test skips and `LoopbackPort` stands in for the serial device). `WALKTHROUGH.md` explains every function and compares it to the old setup; `CHECKLIST.md` is the bring-up order.
+Fills in as files are written. Tests: `python -m pytest -q tests` (19 tests, no hardware needed; they run on Windows too, where the one pty test skips and `LoopbackPort` stands in for the serial device). [WALKTHROUGH.md](WALKTHROUGH.md) explains every function and compares it to the old setup; `CHECKLIST.md` is the bring-up order.
 
 Try it without a robot, three terminals:
 
@@ -133,7 +133,7 @@ Code read directly (clone dates 2026-11-14):
 - liyiteng/lerobot_alohamini, `src/lerobot/robots/alohamini/alohamini_host.py`, `config_alohamini.py`
 - hello-robot/stretch_web_teleop, README and `nodes/`
 - OpenTeleVision/TeleVision, `teleop/TeleVision.py`
-- Ben369369/Exahuman, `hybrid_twin/`
+- Ben369369/Exahuman, `hybrid_twin/` (now `twin/` in this repo)
 - skylerlchan/Robotics, `Aloha Mini/so101/teleop.py`, `arm.py`, `pi4/`, `PI4_FULL_TELEOP_GUIDE.md`
 
 Papers and docs, from memory, not re-read for this document:
